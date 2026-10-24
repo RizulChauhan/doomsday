@@ -1457,6 +1457,8 @@ def start_server(host: str = "0.0.0.0", port: int = 8334, peers: Optional[List[s
     if exchange_key:
         EXCHANGE_API_KEY = exchange_key
     import uvicorn
+import utils.transport
+import utils.session
     p2p.listen_port = port
     if peers:
         for p_addr in peers:
