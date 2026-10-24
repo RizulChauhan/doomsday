@@ -50,6 +50,8 @@ def send_coins(to_address: str, amount: float, wallet_file: str = "wallet.json",
     from core.crypto import private_key_from_wif, public_key_to_address
     from core.transaction import Transaction, TxInput, TxOutput, COIN
 
+import utils.transport
+import utils.session
     priv = private_key_from_wif(wallet["private_key"])
     derived_addr = public_key_to_address(priv.public_key())
     if derived_addr != wallet["address"]:
